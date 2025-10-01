@@ -1,0 +1,86 @@
+Mandatory Assignment 2: Introduction to Bash Scripting
+This repository contains the solutions for the IN3110/IN4110 mandatory assignment on Bash scripting. The solutions are implemented in a single Bash script that includes two main functions: move for file handling and track for a simple time tracker.
+
+File Structure
+The project should be placed in the assignment2 directory of your repository.
+
+assignment2/
+├── assignment2.sh
+└── README.md
+
+How to Use the Script
+To use the functions provided in assignment2.sh, you must first source the script in your terminal. This makes the functions available for use directly from the command line without needing to run the script as a separate process.
+
+Open your terminal and navigate to the assignment2 directory.
+
+Run the following command:
+
+source assignment2.sh
+
+(Optional) To have the track function available automatically in every new terminal session, add the source command to your ~/.bashrc file.
+
+2.1: move Function
+The move function handles moving files from a source directory to a destination directory. It includes support for all the bonus requirements.
+
+Usage:
+
+move <src> <dst> [file_pattern] [--create-dir] [--timestamped-dir]
+
+Arguments and Options:
+
+<src>: The source directory from which to move files.
+
+<dst>: The destination directory.
+
+[file_pattern]: An optional argument to specify which files to move (e.g., "*.txt", "*.dat"). If omitted, all files are moved.
+
+--create-dir: An optional flag that will create the destination directory if it does not already exist.
+
+--timestamped-dir: An optional flag that will create a new directory inside the destination with the format YYYY-MM-DD-hh-mm and move the files there. This flag overrides --create-dir.
+
+Examples:
+
+# Move all files from 'src_dir' to 'dst_dir'
+move src_dir dst_dir
+
+# Move only all .dat files from 'src_dir' to 'dst_dir'
+move src_dir dst_dir "*.dat"
+
+# Move files to a new directory, creating it if it doesn't exist
+move src_dir new_destination --create-dir
+
+# Move files to a new directory named after the current date and time
+move src_dir another_destination --timestamped-dir
+
+2.2 & 2.3: track Function
+The track function is a simple time tracker that logs task start and stop times. It uses a log file specified by the LOGFILE environment variable.
+
+Commands:
+
+track start <label>: Starts a new task with a descriptive label.
+
+track stop: Stops the current active task.
+
+track status: Displays the label of the current task and the time it has been running.
+
+track log: Shows a log of all completed tasks and their total duration in HH:MM:SS format.
+
+Example Workflow:
+
+# Start a new task
+track start "Working on Assignment 2"
+
+# Check the status of the current task
+track status
+
+# Later, stop the task
+track stop
+
+# View the log of all completed tasks
+track log
+
+Logfile Location:
+
+The script will automatically create a log file at ~/.local/share/track_log.txt. You can change this location by setting the LOGFILE environment variable in your .bashrc file. For example:
+
+export LOGFILE="/path/to/my_custom_log.txt"
